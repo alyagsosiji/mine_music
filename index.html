@@ -23,42 +23,9 @@
         margin: 0;
       }
     </style>
-    <script>
-      window.__blockfmRedirectToDocs = function () {
-        if (window.__blockfmRedirected) return;
-        window.__blockfmRedirected = true;
-        var path = window.location.pathname;
-        var base = path.endsWith('/')
-          ? path
-          : /\/[^/]+\.html?$/i.test(path)
-            ? path.replace(/\/[^/]+$/, '/')
-            : path + '/';
-        if (base.endsWith('/docs/')) return;
-        var target = base + 'docs/';
-        fetch(target + 'index.html', { method: 'HEAD' })
-          .then(function (res) {
-            if (res.ok) {
-              window.location.replace(target + window.location.search + window.location.hash);
-            }
-          })
-          .catch(function () {});
-      };
-    </script>
   </head>
   <body class="bg-[#18181b] text-zinc-100 antialiased selection:bg-amber-400/30 selection:text-amber-100">
     <div id="root"></div>
-    <script
-      type="module"
-      src="/src/main.tsx"
-      onerror="window.__blockfmRedirectToDocs && window.__blockfmRedirectToDocs()"
-    ></script>
-    <script>
-      if (
-        window.location.hostname.endsWith('github.io') &&
-        document.querySelector('script[src="/src/main.tsx"]')
-      ) {
-        window.__blockfmRedirectToDocs();
-      }
-    </script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
