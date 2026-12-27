@@ -10,55 +10,15 @@
 - **4가지 바이옴 & 상호작용**: 오버월드 별밤, 비 내리는 가문비 숲, 벚꽃 언덕 새벽, 네더 영혼 쉼터
 - **나만의 BGM 작곡실**: 조성·악기·템포를 선택해 새로운 16마디 잔잔한 BGM을 즉석에서 생성
 
-## GitHub Pages 배포 방법
+## GitHub Pages 배포 방법 (가장 쉬운 방법 — `/docs`)
 
-상대 경로 빌드(`base: './'`)가 이미 설정되어 있습니다.
+빌드된 정적 파일이 이미 `docs/` 폴더에 포함되어 있습니다.
 
-1. GitHub 저장소에서 **Settings → Pages**로 이동합니다.
-2. **Build and deployment → Source**를 **GitHub Actions**로 선택하고 **create your own**을 누릅니다.
-3. 아래 내용을 `.github/workflows/deploy.yml`로 붙여넣고 커밋하면 자동으로 배포됩니다.
-
-```yaml
-name: Deploy BlockFM to GitHub Pages
-
-on:
-  push:
-    branches: ['main']
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm install
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
+1. 저장소를 GitHub에 푸시합니다 (`main` 브랜치).
+2. GitHub 저장소의 **Settings → Pages**로 이동합니다.
+3. **Build and deployment → Source**를 **Deploy from a branch**로 두고,
+   **Branch**를 `main`, **Folder**를 **`/docs`**로 선택한 뒤 **Save**를 누릅니다.
+4. 약 30초~1분 뒤 상단에 표시되는 `https://<아이디>.github.io/<저장소이름>/` 링크로 접속하면 사이트가 열립니다.
 
 ## 로컬 실행
 
