@@ -15,9 +15,38 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      html,
+      body {
+        background-color: #161618;
+        color: #f4f4f5;
+        margin: 0;
+      }
+    </style>
+    <script>
+      window.__blockfmRedirectToDocs = function () {
+        var path = window.location.pathname;
+        var base = path.endsWith('/') ? path : path.replace(/\/[^/]*$/, '/');
+        if (!base.endsWith('/docs/')) {
+          window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
+        }
+      };
+    </script>
   </head>
   <body class="bg-[#18181b] text-zinc-100 antialiased selection:bg-amber-400/30 selection:text-amber-100">
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script
+      type="module"
+      src="/src/main.tsx"
+      onerror="window.__blockfmRedirectToDocs && window.__blockfmRedirectToDocs()"
+    ></script>
+    <script>
+      if (
+        window.location.hostname.endsWith('github.io') &&
+        document.querySelector('script[src="/src/main.tsx"]')
+      ) {
+        window.__blockfmRedirectToDocs();
+      }
+    </script>
   </body>
 </html>
