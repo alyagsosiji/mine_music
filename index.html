@@ -25,11 +25,23 @@
     </style>
     <script>
       window.__blockfmRedirectToDocs = function () {
+        if (window.__blockfmRedirected) return;
+        window.__blockfmRedirected = true;
         var path = window.location.pathname;
-        var base = path.endsWith('/') ? path : path.replace(/\/[^/]*$/, '/');
-        if (!base.endsWith('/docs/')) {
-          window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
-        }
+        var base = path.endsWith('/')
+          ? path
+          : /\/[^/]+\.html?$/i.test(path)
+            ? path.replace(/\/[^/]+$/, '/')
+            : path + '/';
+        if (base.endsWith('/docs/')) return;
+        var target = base + 'docs/';
+        fetch(target + 'index.html', { method: 'HEAD' })
+          .then(function (res) {
+            if (res.ok) {
+              window.location.replace(target + window.location.search + window.location.hash);
+            }
+          })
+          .catch(function () {});
       };
     </script>
   </head>
