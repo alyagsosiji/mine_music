@@ -1,11 +1,26 @@
-<div align="center">
+# BlockFM — 마크풍 앰비언트 라디오
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+마인크래프트 감성의 픽셀 아트 & 아스키(ASCII) 아트 화면과 함께 즐길 수 있는 24시간 앰비언트 BGM 라디오입니다.
 
-  <h1>Built with AI Studio</h2>
+## 주요 기능
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **100곡의 잔잔한 마크풍 오리지널 BGM (`001` ~ `100`)**: 따뜻한 피아노, 3/4박자 오르골 왈츠, 빗소리 타이가, 깊은 동굴 명상 등 Web Audio API 기반 실시간 합성 음악
+- **실시간 환경음 믹서**: 빗소리, 모닥불 장작, 밤바람·동굴 울림 개별 조절
+- **픽셀 / 아스키 듀얼 뷰**: 마인크래프트 픽셀 디오라마와 레트로 아스키·점자(Braille) 스펙트럼 모드 전환
+- **4가지 바이옴 & 상호작용**: 오버월드 별밤, 비 내리는 가문비 숲, 벚꽃 언덕 새벽, 네더 영혼 쉼터
+- **나만의 BGM 작곡실**: 조성·악기·템포를 선택해 새로운 16마디 잔잔한 BGM을 즉석에서 생성
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## GitHub Pages 배포 방법
 
-</div>
+이 저장소에는 `.github/workflows/deploy.yml`과 상대 경로 빌드(`base: './'`)가 이미 설정되어 있습니다.
+
+1. 저장소를 GitHub에 푸시합니다 (`main` 브랜치).
+2. GitHub 저장소 **Settings → Pages**로 이동합니다.
+3. **Build and deployment → Source**를 **GitHub Actions**로 선택하면 자동으로 빌드 및 배포됩니다.
+
+## 로컬 실행
+
+```bash
+npm install
+npm run dev
+```

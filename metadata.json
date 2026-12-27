@@ -1,0 +1,6 @@
+{
+  "name": "BlockFM",
+  "description": "마크풍 픽셀 & 아스키 감성 24시간 앰비언트 BGM 라디오",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
